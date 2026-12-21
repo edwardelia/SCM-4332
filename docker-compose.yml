@@ -1,0 +1,20 @@
+services:
+  service-b:
+    image: scm-4332-service-b:1.0
+    build:
+      context: .
+      dockerfile: Docker/ServiceB.Dockerfile
+  service-a:
+    image: scm-4332-service-a:1.0
+    build:
+      context: .
+      dockerfile: Docker/ServiceA.Dockerfile
+    environment:
+      CAPACITY_ADDRESS: http://service-b:5102
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY in the host environment or .env}
+      JWT_ISSUER: ${JWT_ISSUER:-scm-4332-issuer}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-scm-4332-api}
+    ports:
+      - "127.0.0.1:5101:5101"
+    depends_on:
+      - service-b

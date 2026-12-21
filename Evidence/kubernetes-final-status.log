@@ -1,0 +1,12 @@
+kubectl get deployments,services,pods -n scm-4332
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/service-a   1/1     1            1           101m
+deployment.apps/service-b   1/1     1            1           101m
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/service-a   ClusterIP   10.96.238.17    <none>        5101/TCP   101m
+service/service-b   ClusterIP   10.96.147.218   <none>        5102/TCP   101m
+
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/service-a-5d56bcd6b-kth2j    1/1     Running   0          33m
+pod/service-b-7b7c48549f-psml5   1/1     Running   0          33m

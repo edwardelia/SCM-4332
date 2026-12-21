@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-b
+  namespace: scm-4332
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-b
+  template:
+    metadata:
+      labels:
+        app: service-b
+    spec:
+      containers:
+        - name: service-b
+          image: scm-4332-service-b:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: CONTAINER_MODE
+              value: "1"
+          ports:
+            - containerPort: 5102
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-b
+  namespace: scm-4332
+spec:
+  type: ClusterIP
+  selector:
+    app: service-b
+  ports:
+    - port: 5102
+      targetPort: 5102
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-a
+  namespace: scm-4332
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-a
+  template:
+    metadata:
+      labels:
+        app: service-a
+    spec:
+      containers:
+        - name: service-a
+          image: scm-4332-service-a:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: APP_URL
+              value: http://0.0.0.0:5101
+            - name: CAPACITY_ADDRESS
+              value: http://service-b:5102
+            - name: JWT_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: scm-4332-jwt
+                  key: signing-key
+            - name: JWT_ISSUER
+              value: scm-4332-issuer
+            - name: JWT_AUDIENCE
+              value: scm-4332-api
+          ports:
+            - containerPort: 5101
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-a
+  namespace: scm-4332
+spec:
+  type: ClusterIP
+  selector:
+    app: service-a
+  ports:
+    - port: 5101
+      targetPort: 5101

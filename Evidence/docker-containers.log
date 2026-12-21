@@ -1,0 +1,4 @@
+﻿Verified after: docker compose up -d --build
+NAME                   IMAGE                                                                     COMMAND                 SERVICE     CREATED         STATUS         PORTS
+scm-4332-service-a-1   sha256:6bb7de91378fe4406a725a2e9cbc1bcbc63fd348109007a131098807ed064c73   "dotnet ServiceA.dll"   service-a   3 minutes ago   Up 3 minutes   127.0.0.1:5101->5101/tcp
+scm-4332-service-b-1   sha256:8f9281097fb52e04aa8207d24afc576d830f8f4bad27132fcbb63a39c9d5bd00   "dotnet ServiceB.dll"   service-b   3 minutes ago   Up 3 minutes

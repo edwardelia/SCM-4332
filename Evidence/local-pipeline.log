@@ -1,0 +1,57 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261220125715
+Username: DODO\Edwar
+RunAs User: DODO\Edwar
+Configuration Name:
+Machine: DODO (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Edwar\AppData\Local\Programs\Microsoft VS Code\2c33b50b16\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 70824
+PSVersion: 5.1.26100.8521
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8521
+BuildVersion: 10.0.26100.8521
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Building Git commit 5af2d2268b6af877b5d598fcd01ab9e6c4c37d63
+
+Restore
+
+Build
+
+Test
+
+Build images
+
+
+Load images into kind
+
+
+Create Kubernetes JWT Secret
+
+Deploy
+
+deployment.apps/service-b restarted
+Waiting for deployment "service-b" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "service-b" rollout to finish: 1 old replicas are pending termination...
+deployment "service-b" successfully rolled out
+deployment.apps/service-a restarted
+Waiting for deployment "service-a" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "service-a" rollout to finish: 1 old replicas are pending termination...
+deployment "service-a" successfully rolled out
+NAME                         READY   STATUS        RESTARTS   AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+service-a-5d56bcd6b-kth2j    1/1     Terminating   0          4h26m   10.244.0.12   scm-4332-control-plane   <none>           <none>
+service-a-657d44895d-zrzpq   1/1     Running       0          1s      10.244.0.15   scm-4332-control-plane   <none>           <none>
+service-a-76dff7846f-wmlcx   1/1     Terminating   0          2s      10.244.0.13   scm-4332-control-plane   <none>           <none>
+service-b-5b5fcf9cbd-l7lf7   1/1     Running       0          2s      10.244.0.14   scm-4332-control-plane   <none>           <none>
+service-b-7b7c48549f-psml5   0/1     Completed     0          4h26m   10.244.0.11   scm-4332-control-plane   <none>           <none>
+Smoke test through kubectl port-forward
+PASS: JWT-protected REST create and delete through port-forward.
+Pipeline completed successfully.
+**********************
+Windows PowerShell transcript end
+End time: 20261220125828
+**********************

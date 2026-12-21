@@ -1,0 +1,3 @@
+PASS: SOAP reflected the REST booking (4352 to 4350).
+PASS: Unknown resource returned HTTP 500 and a SOAP Fault.
+Demo booking cancelled.

@@ -1,0 +1,27 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shared -> C:\Users\Edwar\AppData\Local\Temp\scm-4332-role-verify-flat\Release\net8.0\Shared.dll
+  ServiceA -> C:\Users\Edwar\AppData\Local\Temp\scm-4332-role-verify-flat\Release\net8.0\ServiceA.dll
+  Tests -> C:\Users\Edwar\AppData\Local\Temp\scm-4332-role-verify-flat\Release\net8.0\Tests.dll
+Test run for C:\Users\Edwar\AppData\Local\Temp\scm-4332-role-verify-flat\Release\net8.0\Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.12]   Discovering: Tests
+[xUnit.net 00:00:00.19]   Discovered:  Tests
+[xUnit.net 00:00:00.20]   Starting:    Tests
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5101
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /Availability.svc
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /Availability.svc
+[xUnit.net 00:00:01.12]   Finished:    Tests
+  Passed Tests.ServiceAIntegrationTests.AdminToken_AllowsCrud_WhileAnonymousAndUserMutationsAreRejected [872 ms]
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 1.9191 Seconds

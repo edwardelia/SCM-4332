@@ -1,0 +1,6 @@
+PASS: POST created a two-seat booking.
+PASS: GET retrieved the booking.
+PASS: PUT updated the booking to three seats.
+PASS: Four-seat update returned 400 and preserved the booking.
+PASS: DELETE returned 204.
+PASS: Cancelled booking returned 404.

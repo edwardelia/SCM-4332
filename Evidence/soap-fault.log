@@ -1,0 +1,2 @@
+HTTP 500
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring xml:lang="en-US">Unknown resource ID.</faultstring></s:Fault></s:Body></s:Envelope>

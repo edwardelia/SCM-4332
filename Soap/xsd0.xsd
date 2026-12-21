@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema elementFormDefault="qualified" targetNamespace="urn:scm:events" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:scm:events">
+  <xs:element name="GetAvailability">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="resourceId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailabilityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetAvailabilityResult" nillable="true" type="tns:AvailabilityResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="AvailabilityResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Remaining" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AvailabilityResult" nillable="true" type="tns:AvailabilityResult" />
+</xs:schema>

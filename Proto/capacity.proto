@@ -1,0 +1,38 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "Events.Rpc";
+
+package events;
+
+service Capacity {
+  rpc Read (ResourceRequest) returns (AvailabilityReply);
+  rpc Reserve (ChangeRequest) returns (ChangeReply);
+  rpc Adjust (ChangeRequest) returns (ChangeReply);
+  rpc Release (ChangeRequest) returns (ChangeReply);
+  rpc Reset (ResetRequest) returns (ResetReply);
+}
+
+message ResetRequest {}
+message ResetReply {}
+
+message ResourceRequest {
+  string resource_id = 1;
+}
+
+message AvailabilityReply {
+  string resource_id = 1;
+  int32 remaining = 2;
+}
+
+message ChangeRequest {
+  string booking_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message ChangeReply {
+  string booking_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+  int32 remaining = 4;
+}

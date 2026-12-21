@@ -1,0 +1,16 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shared -> D:\college\Year 3\Software configuration\lab 4\SCM-4332\Shared\bin\Debug\net8.0\Shared.dll
+  Clients -> D:\college\Year 3\Software configuration\lab 4\SCM-4332\Clients\bin\Debug\net8.0\Clients.dll
+  Tests -> D:\college\Year 3\Software configuration\lab 4\SCM-4332\Tests\bin\Debug\net8.0\Tests.dll
+  ServiceB -> D:\college\Year 3\Software configuration\lab 4\SCM-4332\ServiceB\bin\Debug\net8.0\ServiceB.dll
+CSC : warning CS9057: The analyzer assembly 'C:\Users\Edwar\.nuget\packages\corewcf.primitives\1.7.0\analyzers\dotnet\roslyn4.0\cs\CoreWCF.BuildTools.Roslyn4.0.dll' references version '4.12.0.0' of the compiler, which is newer than the currently running version '4.11.0.0'. [D:\college\Year 3\Software configuration\lab 4\SCM-4332\ServiceA\ServiceA.csproj]
+  ServiceA -> D:\college\Year 3\Software configuration\lab 4\SCM-4332\ServiceA\bin\Debug\net8.0\ServiceA.dll
+
+Build succeeded.
+
+CSC : warning CS9057: The analyzer assembly 'C:\Users\Edwar\.nuget\packages\corewcf.primitives\1.7.0\analyzers\dotnet\roslyn4.0\cs\CoreWCF.BuildTools.Roslyn4.0.dll' references version '4.12.0.0' of the compiler, which is newer than the currently running version '4.11.0.0'. [D:\college\Year 3\Software configuration\lab 4\SCM-4332\ServiceA\ServiceA.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.53

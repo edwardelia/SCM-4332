@@ -1,0 +1,4 @@
+﻿PASS: Docker REST POST returned HTTP 201; transaction 17090f37-f011-4b6f-aa30-163619ec1a3e.
+PASS: Docker REST GET returned seats 2.
+PASS: Docker REST PUT returned seats 3.
+PASS: Docker REST DELETE returned HTTP 204.

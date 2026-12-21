@@ -1,0 +1,225 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "ServiceA",
+    "version": "1.0"
+  },
+  "paths": {
+    "/transactions": {
+      "post": {
+        "tags": [
+          "ServiceA"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingInput"
+              },
+              "example": {
+                "resourceId": "4332-R1",
+                "seats": 2
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Booking created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                },
+                "example": {
+                  "id": "76597dde-f7f0-40d6-ba36-68d510058fa6",
+                  "resourceId": "4332-R1",
+                  "seats": 2
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid booking input"
+          },
+          "503": {
+            "description": "Capacity service unavailable"
+          }
+        }
+      }
+    },
+    "/transactions/{id}": {
+      "get": {
+        "tags": [
+          "ServiceA"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Booking returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                },
+                "example": {
+                  "id": "76597dde-f7f0-40d6-ba36-68d510058fa6",
+                  "resourceId": "4332-R1",
+                  "seats": 2
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Booking not found"
+          },
+          "503": {
+            "description": "Capacity service unavailable"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "ServiceA"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingInput"
+              },
+              "example": {
+                "resourceId": "4332-R1",
+                "seats": 3
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Booking returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                },
+                "example": {
+                  "id": "76597dde-f7f0-40d6-ba36-68d510058fa6",
+                  "resourceId": "4332-R1",
+                  "seats": 3
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid booking input"
+          },
+          "404": {
+            "description": "Booking not found"
+          },
+          "503": {
+            "description": "Capacity service unavailable"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "ServiceA"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Booking cancelled"
+          },
+          "404": {
+            "description": "Booking not found"
+          },
+          "503": {
+            "description": "Capacity service unavailable"
+          }
+        }
+      }
+    },
+    "/ws": {
+      "get": {
+        "tags": [
+          "SocketEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "seats": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BookingInput": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "seats": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

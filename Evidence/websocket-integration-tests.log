@@ -1,0 +1,5 @@
+PASS: Subscription acknowledged.
+PASS: Created event, remaining capacity 4350.
+PASS: Updated event, remaining capacity 4349.
+PASS: Cancelled event, remaining capacity 4352.
+PASS: All events arrived on the same connection.
